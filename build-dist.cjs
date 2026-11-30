@@ -43,6 +43,10 @@ function publicHtml(source) {
   }
 
   html = html.replace(/\b(src|href)=["']assets\//g, '$1="/assets/');
+  html = html.replace(
+    /src=["']node_modules\/sweetalert2\/dist\/sweetalert2\.all\.min\.js["']/g,
+    'src="/sweetalert2.all.min.js"',
+  );
 
   for (const file of sharedFiles.filter((name) => /\.(?:css|js)$/.test(name))) {
     html = html.replace(
@@ -66,5 +70,9 @@ for (const file of sharedFiles) {
 }
 
 fs.cpSync(path.join(root, 'assets'), path.join(dist, 'assets'), { recursive: true, force: true });
+fs.copyFileSync(
+  path.join(root, 'node_modules', 'sweetalert2', 'dist', 'sweetalert2.all.min.js'),
+  path.join(dist, 'sweetalert2.all.min.js'),
+);
 
 console.log(`Built ${pages.length} pages and synchronized shared assets in dist/.`);

@@ -63,8 +63,8 @@ if (!preg_match('/^\([0-9]{3}\) [0-9]{3}-[0-9]{4}$/', $phone)) {
 
 $date = DateTimeImmutable::createFromFormat('!Y-m-d', $purchaseDate);
 $dateValid = $date && $date->format('Y-m-d') === $purchaseDate;
-if (!$dateValid || $purchaseDate < '2026-12-01' || $purchaseDate > '2026-12-31') {
-    respond(422, ['ok' => false, 'message' => 'Please choose a date from December 1–31, 2026.']);
+if (!$dateValid) {
+    respond(422, ['ok' => false, 'message' => 'Please choose a valid purchase date.']);
 }
 
 $ip = $_SERVER['REMOTE_ADDR'] ?? 'unknown';
@@ -94,13 +94,14 @@ if ($token === '' || $chatId === '') {
     respond(503, ['ok' => false, 'message' => 'Telegram notifications are not configured yet.']);
 }
 
-$bonus = $bonuses[$amount];
+$qualifiesForBonus = $purchaseDate >= '2026-12-01' && $purchaseDate <= '2026-12-31';
+$bonus = $qualifiesForBonus ? $bonuses[$amount] : 0;
 $total = $amount + $bonus;
 $message = implode("\n", [
     "🎁 NEW GIFT CARD REQUEST",
     "",
     "Purchase: \$$amount",
-    "December bonus: \$$bonus",
+    $qualifiesForBonus ? "December bonus: \$$bonus" : "December bonus: \$0 (outside promotion period)",
     "Gift card value: \$$total",
     "Gifted to: $recipient",
     "Buyer: $firstName $lastName",
