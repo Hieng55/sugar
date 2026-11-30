@@ -1810,12 +1810,11 @@
           <label class="gift-field"><span class="gift-label">Last name</span><input name="lastName" autocomplete="family-name" required></label>
           <label class="gift-field"><span class="gift-label">Email</span><input type="email" name="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="name@example.com" required></label>
           <label class="gift-field"><span class="gift-label">Phone</span><input type="tel" name="phone" autocomplete="tel-national" inputmode="numeric" pattern="\([0-9]{3}\) [0-9]{3}-[0-9]{4}" placeholder="(864) 765-1883" aria-describedby="gift-phone-help" required><small id="gift-phone-help" class="gift-input-help">US phone number, 10 digits</small></label>
-          <label class="gift-field gift-field-wide"><span class="gift-label">Gifted to</span><input name="recipient" placeholder="Someone special" required></label>
           <label class="gift-field gift-field-wide"><span class="gift-label">Preferred purchase date</span><input type="date" name="purchaseDate" value="2026-12-01" required></label>
         </div>
 
         <p class="gift-fine-print"><strong>Gift cards never expire.</strong> Bonus offer is available for purchases made December 1–31, 2026. Gift cards purchased outside this period remain available at their regular value. <span data-offer-status>Your selected date qualifies for the December bonus.</span></p>
-        <button class="gift-submit" type="submit"><span data-submit-copy>Continue with $100 + $10 bonus</span><span aria-hidden="true">→</span></button>
+        <button class="gift-submit" type="submit"><span data-submit-copy>Send Gift Card Request</span><span aria-hidden="true">→</span></button>
         <p class="gift-status" role="status" aria-live="polite"></p>
       </form>
     </aside>
@@ -1828,7 +1827,6 @@
 
       const amountInput = form.elements.amount;
       const bonusInput = form.elements.bonus;
-      const recipientInput = form.elements.recipient;
       const previewName = document.querySelector('[data-preview-name]');
       const previewValue = document.querySelector('[data-preview-value]');
       const previewPurchase = document.querySelector('[data-preview-purchase]');
@@ -1869,7 +1867,7 @@
 
       const updateDetails = () => {
         const buyer = `${form.elements.firstName.value} ${form.elements.lastName.value}`.trim();
-        previewName.textContent = clean(recipientInput.value, 'Someone special');
+        previewName.textContent = 'Someone special';
         previewBuyer.textContent = clean(buyer, 'Your name');
         previewEmail.textContent = clean(form.elements.email.value, 'Your email');
         previewPhone.textContent = clean(form.elements.phone.value, 'Your phone');
@@ -1892,9 +1890,7 @@
         previewBonus.textContent = `$${bonus}`;
         previewTotal.textContent = `$${total}`;
         previewValue.textContent = `$${total}`;
-        submitCopy.textContent = qualifies
-          ? `Continue with $${amount} + $${bonus} bonus`
-          : `Continue with $${amount} gift card`;
+        submitCopy.textContent = 'Send Gift Card Request';
         offerStatus.textContent = qualifies
           ? `Your selected date qualifies for a $${bonus} December bonus.`
           : 'Your selected date is outside the bonus period, so the gift card will have its regular purchase value.';
@@ -1948,7 +1944,7 @@
         updateOffer({ notify: true });
       });
 
-      ['firstName', 'lastName', 'email', 'phone', 'recipient', 'purchaseDate'].forEach((name) => {
+      ['firstName', 'lastName', 'email', 'phone', 'purchaseDate'].forEach((name) => {
         form.elements[name].addEventListener('input', updateDetails);
         form.elements[name].addEventListener('change', updateDetails);
       });
@@ -1972,9 +1968,9 @@
         const amount = Number(values.get('amount'));
         const bonus = Number(values.get('bonus'));
         const button = form.querySelector('.gift-submit');
-        const idleCopy = `Continue with $${amount} + $${bonus} bonus`;
+        const idleCopy = 'Send Gift Card Request';
         button.disabled = true;
-        submitCopy.textContent = 'Sending request to Sugar Nails...';
+        submitCopy.textContent = 'Sending Request...';
         status.textContent = '';
 
         try {
@@ -1988,7 +1984,7 @@
             throw new Error(result.message || 'Unable to send the request.');
           }
           status.textContent = result.message || 'Request sent. Sugar Nails will contact you soon.';
-          submitCopy.textContent = 'Request sent successfully';
+          submitCopy.textContent = 'Request Sent';
           await showAlert({
             icon: 'success',
             title: 'Gift card request sent',

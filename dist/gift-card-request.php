@@ -37,7 +37,6 @@ if (!empty($data['website'])) {
 
 $firstName = trim((string)($data['firstName'] ?? ''));
 $lastName = trim((string)($data['lastName'] ?? ''));
-$recipient = trim((string)($data['recipient'] ?? ''));
 $email = trim((string)($data['email'] ?? ''));
 $phone = trim((string)($data['phone'] ?? ''));
 $purchaseDate = trim((string)($data['purchaseDate'] ?? ''));
@@ -48,8 +47,8 @@ if (!isset($bonuses[$amount])) {
     respond(422, ['ok' => false, 'message' => 'Please select a valid gift card amount.']);
 }
 
-if ($firstName === '' || $lastName === '' || $recipient === '' ||
-    strlen($firstName) > 80 || strlen($lastName) > 80 || strlen($recipient) > 120) {
+if ($firstName === '' || $lastName === '' ||
+    strlen($firstName) > 80 || strlen($lastName) > 80) {
     respond(422, ['ok' => false, 'message' => 'Please complete the name fields.']);
 }
 
@@ -103,7 +102,6 @@ $message = implode("\n", [
     "Purchase: \$$amount",
     $qualifiesForBonus ? "December bonus: \$$bonus" : "December bonus: \$0 (outside promotion period)",
     "Gift card value: \$$total",
-    "Gifted to: $recipient",
     "Buyer: $firstName $lastName",
     "Email: $email",
     "Phone: $phone",
