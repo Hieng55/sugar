@@ -2,7 +2,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const root = path.join(__dirname, 'dist');
-const files = ['index.html', 'about.html', 'services.html', 'gallery.html', 'location.html', 'contact.html'];
+const files = ['index.html', 'about.html', 'services.html', 'gallery.html', 'gift-card.html', 'contact.html'];
 const seenTitles = new Set();
 const seenDescriptions = new Set();
 const seenCanonicals = new Set();
@@ -61,7 +61,7 @@ for (const required of ['robots.txt', 'sitemap.xml', '.htaccess']) {
   if (!fs.existsSync(path.join(root, required))) errors.push(`dist/${required}: missing`);
 }
 
-for (const asset of ['contact-page.css', 'discount-popup.css', 'discount-popup.js', 'assets/sugar-nails-discount-poster.webp']) {
+for (const asset of ['contact-page.css', 'discount-popup.css', 'discount-popup.js', 'gift-card-request.php', 'assets/sugar-nails-discount-poster.webp']) {
   if (!fs.existsSync(path.join(root, asset))) errors.push(`dist/${asset}: missing`);
 }
 const contactHtml = fs.readFileSync(path.join(root, 'contact.html'), 'utf8');

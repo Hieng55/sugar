@@ -3,13 +3,13 @@ const path = require('node:path');
 
 const root = __dirname;
 const dist = path.join(root, 'dist');
-const pages = ['index.html', 'about.html', 'services.html', 'gallery.html', 'location.html', 'contact.html'];
+const pages = ['index.html', 'about.html', 'services.html', 'gallery.html', 'gift-card.html', 'contact.html'];
 const routes = {
   'index.html': '/',
   'about.html': '/about/',
   'services.html': '/services/',
   'gallery.html': '/gallery/',
-  'location.html': '/location/',
+  'gift-card.html': '/gift-card/',
   'contact.html': '/contact/',
 };
 const sharedFiles = [
@@ -17,6 +17,7 @@ const sharedFiles = [
   'discount-popup.css',
   'discount-popup.js',
   'font-floor.css',
+  'gift-card-request.php',
   'mobile-menu.css',
   'robots.txt',
   'script.js',

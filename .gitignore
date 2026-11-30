@@ -2,3 +2,4 @@ node_modules/
 lab/
 *.tar.gz
 .DS_Store
+telegram-gift-card.php
