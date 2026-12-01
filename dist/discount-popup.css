@@ -47,6 +47,25 @@ body.sugar-discount-open {
   object-fit: contain;
 }
 
+.sugar-discount-popup__link {
+  display: block;
+  color: inherit;
+}
+
+.sugar-discount-popup__link:focus-visible {
+  outline: 4px solid #fff;
+  outline-offset: -8px;
+}
+
+.sugar-discount-popup--gift-card .sugar-discount-popup__panel {
+  width: min(560px, 90vw, 58vh);
+  background: #fff7ed;
+}
+
+.sugar-discount-popup--gift-card .sugar-discount-popup__image {
+  max-height: 88vh;
+}
+
 .sugar-discount-popup__close {
   position: absolute;
   top: 12px;
@@ -98,6 +117,10 @@ body.sugar-discount-open {
     right: 8px;
     width: 44px;
     height: 44px;
+  }
+
+  .sugar-discount-popup--gift-card .sugar-discount-popup__panel {
+    width: min(92vw, 60vh);
   }
 }
 
