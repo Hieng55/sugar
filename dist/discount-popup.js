@@ -16,10 +16,10 @@
       {
         label: 'Sugar Nail Gift Card Holiday Bonus',
         closeLabel: 'Close Gift Card offer',
-        image: '/assets/sugar-nails-gift-card-holiday-bonus.webp?v=20261202',
-        alt: 'Sugar Nail Gift Card Holiday Bonus. Buy a gift card and receive a bonus gift, from a 5 dollar bonus with a 50 dollar gift card up to a 50 dollar bonus with a 500 dollar gift card.',
-        width: 1062,
-        height: 1484,
+        image: '/assets/sugar-nails-gift-card-holiday-bonus.webp?v=20261202-2',
+        alt: 'Sugar Nails Gift Card Holiday Bonus. Purchase 100 dollars and receive 10 dollars, purchase 200 dollars and receive 20 dollars, purchase 300 dollars and receive 40 dollars, purchase 400 dollars and receive 60 dollars, or purchase 500 dollars and receive 80 dollars.',
+        width: 1500,
+        height: 2000,
         href: '/gift-card/',
       },
     ];
