@@ -42,7 +42,7 @@ $phone = trim((string)($data['phone'] ?? ''));
 $purchaseDate = trim((string)($data['purchaseDate'] ?? ''));
 $amount = (int)($data['amount'] ?? 0);
 
-$bonuses = [100 => 10, 200 => 20, 300 => 40, 400 => 60, 500 => 80];
+$bonuses = [50 => 5, 100 => 10, 200 => 20, 300 => 40, 400 => 60, 500 => 80];
 if (!isset($bonuses[$amount])) {
     respond(422, ['ok' => false, 'message' => 'Please select a valid gift card amount.']);
 }
