@@ -1235,7 +1235,7 @@
 
     .gift-promo-grid {
       display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
+      grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 8px;
     }
 
@@ -1702,7 +1702,7 @@
       .gift-lead { margin-top: 22px; font-size: 14px; }
       .gift-promo { padding: 18px 14px; }
       .gift-promo-head { align-items: flex-start; flex-direction: column; gap: 5px; }
-      .gift-promo-grid { grid-template-columns: repeat(6, minmax(54px, 1fr)); overflow-x: auto; padding-bottom: 5px; }
+      .gift-promo-grid { grid-template-columns: repeat(5, minmax(54px, 1fr)); overflow-x: auto; padding-bottom: 5px; }
       .gift-card-preview { border-radius: 23px; transform: none; }
       .gift-card-preview::before { inset: 8px; border-radius: 17px; }
       .gift-card-copy { bottom: 104px; }
@@ -1753,7 +1753,6 @@
           <span>December 1–31, 2026</span>
         </div>
         <div class="gift-promo-grid">
-          <div class="gift-promo-item"><b>$50</b><small>Receive $5</small></div>
           <div class="gift-promo-item"><b>$100</b><small>Receive $10</small></div>
           <div class="gift-promo-item"><b>$200</b><small>Receive $20</small></div>
           <div class="gift-promo-item"><b>$300</b><small>Receive $40</small></div>
@@ -1797,7 +1796,7 @@
         <label class="gift-honeypot" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
         <span class="gift-label">Choose an amount</span>
         <div class="gift-amounts" role="group" aria-label="Gift card amount">
-          <button class="gift-amount" type="button" data-amount="50" data-bonus="5" aria-pressed="false">$50</button>
+          <button class="gift-amount" type="button" data-amount="50" data-bonus="0" aria-pressed="false">$50</button>
           <button class="gift-amount is-active" type="button" data-amount="100" data-bonus="10" aria-pressed="true">$100</button>
           <button class="gift-amount" type="button" data-amount="200" data-bonus="20" aria-pressed="false">$200</button>
           <button class="gift-amount" type="button" data-amount="300" data-bonus="40" aria-pressed="false">$300</button>
@@ -1883,7 +1882,8 @@
         const amount = Number(active?.dataset.amount || 100);
         const promotionalBonus = Number(active?.dataset.bonus || 0);
         const qualifies = isBonusDate(form.elements.purchaseDate.value);
-        const bonus = qualifies ? promotionalBonus : 0;
+        const hasPromotionalBonus = promotionalBonus > 0;
+        const bonus = qualifies && hasPromotionalBonus ? promotionalBonus : 0;
         const total = amount + bonus;
 
         amountInput.value = String(amount);
@@ -1893,12 +1893,18 @@
         previewTotal.textContent = `$${total}`;
         previewValue.textContent = `$${total}`;
         submitCopy.textContent = 'Send Gift Card Request';
-        offerStatus.textContent = qualifies
-          ? `Your selected date qualifies for a $${bonus} December bonus.`
-          : 'Your selected date is outside the bonus period, so the gift card will have its regular purchase value.';
+        offerStatus.textContent = !hasPromotionalBonus
+          ? `The $${amount} gift card is available at its regular value and does not include a December bonus.`
+          : qualifies
+            ? `Your selected date qualifies for a $${bonus} December bonus.`
+            : 'Your selected date is outside the bonus period, so the gift card will have its regular purchase value.';
 
         if (notify) {
-          showAlert(qualifies ? {
+          showAlert(!hasPromotionalBonus ? {
+            icon: 'info',
+            title: 'Regular gift card value',
+            text: `The $${amount} gift card does not include a December bonus. Gift card value: $${total}.`
+          } : qualifies ? {
             icon: 'success',
             title: 'December bonus applied',
             text: `Purchase $${amount}, receive a $${bonus} bonus. Gift card value: $${total}.`

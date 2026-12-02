@@ -42,7 +42,7 @@ $phone = trim((string)($data['phone'] ?? ''));
 $purchaseDate = trim((string)($data['purchaseDate'] ?? ''));
 $amount = (int)($data['amount'] ?? 0);
 
-$bonuses = [50 => 5, 100 => 10, 200 => 20, 300 => 40, 400 => 60, 500 => 80];
+$bonuses = [50 => 0, 100 => 10, 200 => 20, 300 => 40, 400 => 60, 500 => 80];
 if (!isset($bonuses[$amount])) {
     respond(422, ['ok' => false, 'message' => 'Please select a valid gift card amount.']);
 }
@@ -94,13 +94,18 @@ if ($token === '' || $chatId === '') {
 }
 
 $qualifiesForBonus = $purchaseDate >= '2026-12-01' && $purchaseDate <= '2026-12-31';
-$bonus = $qualifiesForBonus ? $bonuses[$amount] : 0;
+$hasPromotionalBonus = $qualifiesForBonus && $bonuses[$amount] > 0;
+$bonus = $hasPromotionalBonus ? $bonuses[$amount] : 0;
 $total = $amount + $bonus;
 $message = implode("\n", [
     "🎁 NEW GIFT CARD REQUEST",
     "",
     "Purchase: \$$amount",
-    $qualifiesForBonus ? "December bonus: \$$bonus" : "December bonus: \$0 (outside promotion period)",
+    $hasPromotionalBonus
+        ? "December bonus: \$$bonus"
+        : ($qualifiesForBonus
+            ? "December bonus: \$0 (not offered for \$$amount gift cards)"
+            : "December bonus: \$0 (outside promotion period)"),
     "Gift card value: \$$total",
     "Buyer: $firstName $lastName",
     "Email: $email",
