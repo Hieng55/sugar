@@ -1517,6 +1517,33 @@
       margin-bottom: 26px;
     }
 
+    .gift-form.has-custom-amount .gift-amounts { margin-bottom: 16px; }
+
+    .gift-custom-amount {
+      margin: 0 0 26px;
+    }
+
+    .gift-custom-amount[hidden] { display: none; }
+
+    .gift-custom-amount input {
+      width: 100%;
+      height: 50px;
+      box-sizing: border-box;
+      padding: 0 16px;
+      border: 1px solid rgba(137, 82, 40, 0.25);
+      border-radius: 15px;
+      background: rgba(255, 255, 255, 0.68);
+      color: var(--gift-ink);
+      font: 500 14px/1 'Jost', sans-serif;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .gift-custom-amount input:focus {
+      border-color: var(--gift-orange);
+      box-shadow: 0 0 0 3px rgba(234, 102, 28, 0.12);
+    }
+
     .gift-amount {
       min-height: 48px;
       padding: 0 5px;
@@ -1798,11 +1825,20 @@
         <div class="gift-amounts" role="group" aria-label="Gift card amount">
           <button class="gift-amount" type="button" data-amount="50" data-bonus="0" aria-pressed="false">$50</button>
           <button class="gift-amount is-active" type="button" data-amount="100" data-bonus="10" aria-pressed="true">$100</button>
+          <button class="gift-amount" type="button" data-amount="150" data-bonus="10" aria-pressed="false">$150</button>
           <button class="gift-amount" type="button" data-amount="200" data-bonus="20" aria-pressed="false">$200</button>
+          <button class="gift-amount" type="button" data-amount="250" data-bonus="20" aria-pressed="false">$250</button>
           <button class="gift-amount" type="button" data-amount="300" data-bonus="40" aria-pressed="false">$300</button>
+          <button class="gift-amount" type="button" data-amount="350" data-bonus="40" aria-pressed="false">$350</button>
           <button class="gift-amount" type="button" data-amount="400" data-bonus="60" aria-pressed="false">$400</button>
+          <button class="gift-amount" type="button" data-amount="450" data-bonus="60" aria-pressed="false">$450</button>
           <button class="gift-amount" type="button" data-amount="500" data-bonus="80" aria-pressed="false">$500</button>
+          <button class="gift-amount" type="button" data-custom="true" aria-pressed="false">Other</button>
         </div>
+        <label class="gift-custom-amount" hidden>
+          <span class="gift-label">Enter a custom amount</span>
+          <input type="number" name="customAmount" min="1" max="500" step="1" inputmode="numeric" placeholder="e.g. 70">
+        </label>
         <input type="hidden" name="amount" value="100">
         <input type="hidden" name="bonus" value="10">
 
@@ -1828,6 +1864,8 @@
 
       const amountInput = form.elements.amount;
       const bonusInput = form.elements.bonus;
+      const customAmountField = form.querySelector('.gift-custom-amount');
+      const customAmountInput = form.elements.customAmount;
       const previewName = document.querySelector('[data-preview-name]');
       const previewValue = document.querySelector('[data-preview-value]');
       const previewPurchase = document.querySelector('[data-preview-purchase]');
@@ -1877,29 +1915,44 @@
 
       const isBonusDate = (value) => value >= '2026-12-01' && value <= '2026-12-31';
 
+      const getPromotionalBonus = (amount) => {
+        if (amount >= 500) return 80;
+        if (amount >= 400) return 60;
+        if (amount >= 300) return 40;
+        if (amount >= 200) return 20;
+        if (amount >= 100) return 10;
+        return 0;
+      };
+
       const updateOffer = ({ notify = false } = {}) => {
         const active = form.querySelector('.gift-amount.is-active');
-        const amount = Number(active?.dataset.amount || 100);
-        const promotionalBonus = Number(active?.dataset.bonus || 0);
+        const usesCustomAmount = active?.dataset.custom === 'true';
+        const amount = usesCustomAmount
+          ? Number(customAmountInput.value || 0)
+          : Number(active?.dataset.amount || 100);
+        const hasValidAmount = Number.isInteger(amount) && amount >= 1 && amount <= 500;
+        const promotionalBonus = hasValidAmount ? getPromotionalBonus(amount) : 0;
         const qualifies = isBonusDate(form.elements.purchaseDate.value);
         const hasPromotionalBonus = promotionalBonus > 0;
         const bonus = qualifies && hasPromotionalBonus ? promotionalBonus : 0;
-        const total = amount + bonus;
+        const total = hasValidAmount ? amount + bonus : 0;
 
-        amountInput.value = String(amount);
+        amountInput.value = hasValidAmount ? String(amount) : '';
         bonusInput.value = String(bonus);
-        previewPurchase.textContent = `$${amount}`;
+        previewPurchase.textContent = hasValidAmount ? `$${amount}` : '—';
         previewBonus.textContent = `$${bonus}`;
-        previewTotal.textContent = `$${total}`;
-        previewValue.textContent = `$${total}`;
+        previewTotal.textContent = hasValidAmount ? `$${total}` : '—';
+        previewValue.textContent = hasValidAmount ? `$${total}` : '—';
         submitCopy.textContent = 'Send Gift Card Request';
-        offerStatus.textContent = !hasPromotionalBonus
+        offerStatus.textContent = !hasValidAmount
+          ? 'Enter a custom gift card amount from $1 to $500.'
+          : !hasPromotionalBonus
           ? `The $${amount} gift card is available at its regular value and does not include a December bonus.`
           : qualifies
             ? `Your selected date qualifies for a $${bonus} December bonus.`
             : 'Your selected date is outside the bonus period, so the gift card will have its regular purchase value.';
 
-        if (notify) {
+        if (notify && hasValidAmount) {
           showAlert(!hasPromotionalBonus ? {
             icon: 'info',
             title: 'Regular gift card value',
@@ -1922,12 +1975,19 @@
           item.classList.toggle('is-active', active);
           item.setAttribute('aria-pressed', String(active));
         });
+        const usesCustomAmount = button.dataset.custom === 'true';
+        customAmountField.hidden = !usesCustomAmount;
+        customAmountInput.required = usesCustomAmount;
+        form.classList.toggle('has-custom-amount', usesCustomAmount);
         updateOffer();
+        if (usesCustomAmount) customAmountInput.focus();
       };
 
       form.querySelectorAll('.gift-amount').forEach((button) => {
         button.addEventListener('click', () => selectAmount(button));
       });
+
+      customAmountInput.addEventListener('input', () => updateOffer());
 
       form.elements.phone.addEventListener('input', () => {
         const digits = form.elements.phone.value.replace(/\D/g, '').slice(0, 10);

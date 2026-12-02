@@ -40,11 +40,21 @@ $lastName = trim((string)($data['lastName'] ?? ''));
 $email = trim((string)($data['email'] ?? ''));
 $phone = trim((string)($data['phone'] ?? ''));
 $purchaseDate = trim((string)($data['purchaseDate'] ?? ''));
-$amount = (int)($data['amount'] ?? 0);
+$amount = filter_var($data['amount'] ?? null, FILTER_VALIDATE_INT, [
+    'options' => ['min_range' => 1, 'max_range' => 500]
+]);
+if ($amount === false) {
+    respond(422, ['ok' => false, 'message' => 'Please enter a whole-dollar gift card amount from $1 to $500.']);
+}
 
-$bonuses = [50 => 0, 100 => 10, 200 => 20, 300 => 40, 400 => 60, 500 => 80];
-if (!isset($bonuses[$amount])) {
-    respond(422, ['ok' => false, 'message' => 'Please select a valid gift card amount.']);
+function promotionalBonus(int $amount): int
+{
+    if ($amount >= 500) return 80;
+    if ($amount >= 400) return 60;
+    if ($amount >= 300) return 40;
+    if ($amount >= 200) return 20;
+    if ($amount >= 100) return 10;
+    return 0;
 }
 
 if ($firstName === '' || $lastName === '' ||
@@ -94,8 +104,9 @@ if ($token === '' || $chatId === '') {
 }
 
 $qualifiesForBonus = $purchaseDate >= '2026-12-01' && $purchaseDate <= '2026-12-31';
-$hasPromotionalBonus = $qualifiesForBonus && $bonuses[$amount] > 0;
-$bonus = $hasPromotionalBonus ? $bonuses[$amount] : 0;
+$promotionalBonus = promotionalBonus($amount);
+$hasPromotionalBonus = $qualifiesForBonus && $promotionalBonus > 0;
+$bonus = $hasPromotionalBonus ? $promotionalBonus : 0;
 $total = $amount + $bonus;
 $message = implode("\n", [
     "🎁 NEW GIFT CARD REQUEST",
