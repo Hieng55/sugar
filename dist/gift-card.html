@@ -1152,7 +1152,10 @@
       align-items: start;
     }
 
-    .gift-intro { padding-top: 12px; }
+    .gift-intro {
+      min-width: 0;
+      padding-top: 12px;
+    }
 
     .gift-eyebrow {
       display: flex;
@@ -1452,6 +1455,7 @@
     .gift-panel {
       position: sticky;
       top: 28px;
+      min-width: 0;
       padding: clamp(28px, 3vw, 48px);
       border: 1px solid rgba(234, 102, 28, 0.18);
       border-radius: 38px 38px 90px 38px;
@@ -1723,13 +1727,18 @@
 
     @media (max-width: 700px) {
       .gift-page { padding: 126px 0 68px; }
-      .gift-shell { width: calc(100% - 28px); gap: 38px; }
-      .gift-heading { font-size: clamp(50px, 16vw, 72px); }
-      .gift-heading span { padding-left: 18px; }
+      .gift-shell { width: calc(100% - 28px); max-width: 100%; gap: 38px; }
+      .gift-intro,
+      .gift-panel,
+      .gift-promo,
+      .gift-card-wrap,
+      .gift-card-preview { min-width: 0; max-width: 100%; }
+      .gift-heading { max-width: 100%; font-size: clamp(44px, 13vw, 60px); line-height: 0.94; overflow-wrap: anywhere; }
+      .gift-heading span { padding-left: 0; }
       .gift-lead { margin-top: 22px; font-size: 14px; }
       .gift-promo { padding: 18px 14px; }
       .gift-promo-head { align-items: flex-start; flex-direction: column; gap: 5px; }
-      .gift-promo-grid { grid-template-columns: repeat(5, minmax(54px, 1fr)); overflow-x: auto; padding-bottom: 5px; }
+      .gift-promo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .gift-card-preview { border-radius: 23px; transform: none; }
       .gift-card-preview::before { inset: 8px; border-radius: 17px; }
       .gift-card-copy { bottom: 104px; }
@@ -1749,12 +1758,14 @@
       .gift-card-contact { right: 20px; bottom: 12px; left: 20px; gap: 6px; font-size: 8px; }
       .gift-panel { padding: 26px 18px 30px; border-radius: 30px 30px 64px 30px; }
       .gift-panel-title { margin-bottom: 25px; }
-      .gift-amounts { grid-template-columns: repeat(6, minmax(54px, 1fr)); overflow-x: auto; padding-bottom: 5px; }
+      .gift-amounts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .gift-fields { grid-template-columns: 1fr; gap: 15px; }
       .gift-field-wide { grid-column: auto; }
     }
 
     @media (max-width: 420px) {
+      .gift-shell { width: calc(100% - 24px); }
+      .gift-heading { font-size: clamp(42px, 12.5vw, 52px); }
       .gift-card-preview { aspect-ratio: 1.42 / 1; }
       .gift-card-logo { width: 48px; height: 48px; }
       .gift-card-copy strong { font-size: 36px; }
