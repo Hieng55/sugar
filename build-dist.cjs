@@ -2,7 +2,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const root = __dirname;
-const dist = path.join(root, 'dist');
+const outputDirectories = ['dist', 'out'].map((directory) => path.join(root, directory));
 const pages = ['index.html', 'about.html', 'services.html', 'gallery.html', 'gift-card.html', 'contact.html'];
 const routes = {
   'index.html': '/',
@@ -58,21 +58,23 @@ function publicHtml(source) {
   return html;
 }
 
-fs.mkdirSync(dist, { recursive: true });
+for (const outputDirectory of outputDirectories) {
+  fs.mkdirSync(outputDirectory, { recursive: true });
 
-for (const page of pages) {
-  const source = fs.readFileSync(path.join(root, page), 'utf8');
-  fs.writeFileSync(path.join(dist, page), publicHtml(source));
+  for (const page of pages) {
+    const source = fs.readFileSync(path.join(root, page), 'utf8');
+    fs.writeFileSync(path.join(outputDirectory, page), publicHtml(source));
+  }
+
+  for (const file of sharedFiles) {
+    fs.copyFileSync(path.join(root, file), path.join(outputDirectory, file));
+  }
+
+  fs.cpSync(path.join(root, 'assets'), path.join(outputDirectory, 'assets'), { recursive: true, force: true });
+  fs.copyFileSync(
+    path.join(root, 'node_modules', 'sweetalert2', 'dist', 'sweetalert2.all.min.js'),
+    path.join(outputDirectory, 'sweetalert2.all.min.js'),
+  );
 }
 
-for (const file of sharedFiles) {
-  fs.copyFileSync(path.join(root, file), path.join(dist, file));
-}
-
-fs.cpSync(path.join(root, 'assets'), path.join(dist, 'assets'), { recursive: true, force: true });
-fs.copyFileSync(
-  path.join(root, 'node_modules', 'sweetalert2', 'dist', 'sweetalert2.all.min.js'),
-  path.join(dist, 'sweetalert2.all.min.js'),
-);
-
-console.log(`Built ${pages.length} pages and synchronized shared assets in dist/.`);
+console.log(`Built ${pages.length} pages and synchronized shared assets in dist/ and out/.`);
