@@ -478,14 +478,16 @@
     place-items: center;
     width: 60px;
     height: 60px;
-    border: 2px solid rgba(255, 255, 255, 0.9);
+    border: 0;
     border-radius: 50%;
     background: #ea661c;
     color: #fff;
     box-shadow:
-      0 4px 0 3px #b9470f,
-      0 7px 0 5px rgba(234, 102, 28, 0.24),
-      0 14px 28px rgba(90, 38, 8, 0.3);
+      inset 0 1px 0 rgba(255, 234, 200, 0.35),
+      inset 0 -3px 0 rgba(126, 42, 4, 0.18),
+      0 4px 0 2px #bd470e,
+      0 8px 0 4px rgba(234, 102, 28, 0.18),
+      0 15px 30px rgba(90, 38, 8, 0.28);
     text-decoration: none;
     transition: transform 0.25s ease, box-shadow 0.25s ease;
   }
@@ -493,9 +495,11 @@
   .sugar-floating-book:hover {
     transform: translateY(-3px);
     box-shadow:
-      0 5px 0 3px #b9470f,
-      0 8px 0 5px rgba(234, 102, 28, 0.28),
-      0 18px 34px rgba(90, 38, 8, 0.36);
+      inset 0 1px 0 rgba(255, 234, 200, 0.4),
+      inset 0 -3px 0 rgba(126, 42, 4, 0.16),
+      0 5px 0 2px #bd470e,
+      0 9px 0 4px rgba(234, 102, 28, 0.2),
+      0 19px 36px rgba(90, 38, 8, 0.34);
   }
 
   .sugar-floating-book:focus-visible {
